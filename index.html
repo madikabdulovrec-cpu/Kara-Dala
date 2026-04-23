@@ -786,6 +786,120 @@ section{padding:120px 0;position:relative}
 .map-wrap{border-radius:32px;overflow:hidden;min-height:620px;position:relative}
 .map-wrap iframe{width:100%;height:100%;min-height:620px;border:0;display:block}
 
+/* =============== GUEST INFO =============== */
+.guest-info{
+  background:linear-gradient(180deg,var(--vanilla) 0%,#FFF0DD 100%);
+  padding:140px 0;position:relative;overflow:hidden;
+}
+.guest-info::before{
+  content:"";position:absolute;top:-60px;right:-80px;width:380px;height:380px;
+  background:radial-gradient(circle,rgba(135,206,235,.35),transparent 70%);
+  pointer-events:none;
+}
+.guest-info::after{
+  content:"";position:absolute;bottom:-80px;left:-100px;width:420px;height:420px;
+  background:radial-gradient(circle,rgba(245,178,74,.25),transparent 70%);
+  pointer-events:none;
+}
+.guest-info .container{position:relative;z-index:1}
+.info-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+.info-card{
+  background:rgba(255,255,255,.85);backdrop-filter:blur(14px);
+  border:1px solid rgba(255,255,255,.7);
+  border-radius:26px;padding:32px;
+  box-shadow:0 15px 40px -15px rgba(30,90,143,.2);
+  transition:.35s cubic-bezier(.2,.8,.2,1);position:relative;overflow:hidden;
+}
+.info-card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -15px rgba(30,90,143,.3)}
+.info-card-icon{
+  width:54px;height:54px;border-radius:16px;
+  background:var(--grad-sky);color:var(--sky-ink);
+  display:grid;place-items:center;font-size:24px;font-weight:800;margin-bottom:18px;
+  border:1px solid rgba(91,179,232,.3);
+}
+.info-card h4{
+  font-family:'Fraunces',serif;font-size:24px;font-weight:600;color:var(--sky-ink);
+  margin-bottom:12px;letter-spacing:-.01em;
+}
+.info-card p{color:var(--ink-soft);line-height:1.7;font-size:15px;margin-bottom:10px}
+.info-card strong{color:var(--ink);font-weight:700}
+.info-card.span-6{grid-column:span 6}
+.info-card.span-4{grid-column:span 4}
+.info-card.span-8{grid-column:span 8}
+.info-card.span-12{grid-column:span 12}
+.info-card.accent{
+  background:linear-gradient(135deg,var(--sky-deeper) 0%,var(--sky-ink) 60%,var(--sunset-plum) 100%);
+  color:#fff;border:none;
+}
+.info-card.accent h4,.info-card.accent strong{color:#fff}
+.info-card.accent p{color:rgba(255,255,255,.85)}
+.info-card.accent .info-card-icon{background:rgba(255,255,255,.15);color:var(--sunset-gold);border-color:rgba(255,255,255,.2)}
+.info-phones{display:grid;gap:10px;margin-top:16px}
+.info-phone{
+  display:flex;align-items:center;gap:14px;padding:14px 18px;border-radius:16px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);transition:.2s;
+  color:#fff;
+}
+.info-phone:hover{background:rgba(255,255,255,.14);transform:translateX(4px)}
+.info-phone-num{font-family:'Fraunces',serif;font-weight:700;font-size:18px;color:#fff;letter-spacing:-.01em}
+.info-phone-name{font-size:13px;color:var(--sunset-gold);font-weight:600;margin-top:2px;display:block}
+.info-pay-methods{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;
+}
+.info-pay-tag{
+  background:var(--sky-pale);color:var(--sky-ink);padding:10px 14px;border-radius:12px;
+  font-size:13px;font-weight:700;text-align:center;border:1px solid rgba(91,179,232,.25);
+  display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;
+}
+.info-pay-tag small{font-size:11px;font-weight:600;opacity:.7;display:block;margin-top:2px}
+.info-times{
+  display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px;
+}
+.info-time{text-align:center;padding:18px 10px;background:var(--sky-pale);border-radius:16px;border:1px solid rgba(91,179,232,.25)}
+.info-time-label{font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--sky-ink);margin-bottom:6px}
+.info-time-value{font-family:'Fraunces',serif;font-size:38px;font-weight:600;color:var(--sky-ink);line-height:1;letter-spacing:-.02em}
+.info-time-value small{font-size:.5em;font-weight:500;opacity:.7}
+.info-hours{
+  background:linear-gradient(135deg,rgba(245,178,74,.18),rgba(229,102,78,.15));
+  color:var(--sunset-coral);padding:12px 18px;border-radius:14px;
+  font-weight:700;font-size:14px;margin-top:16px;display:inline-flex;align-items:center;gap:10px;
+  border:1px solid rgba(229,102,78,.2);
+}
+
+/* =============== NEWS =============== */
+.news-section{
+  background:var(--vanilla);padding:140px 0;position:relative;overflow:hidden;
+}
+.news-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.news-card{
+  background:#fff;border-radius:24px;overflow:hidden;
+  border:1px solid rgba(91,179,232,.15);
+  box-shadow:0 10px 30px -12px rgba(30,90,143,.15);
+  transition:.35s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;
+}
+.news-card:hover{transform:translateY(-6px);box-shadow:0 30px 60px -15px rgba(30,90,143,.25)}
+.news-img{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--sky-pale)}
+.news-img img{width:100%;height:100%;object-fit:cover;transition:.8s ease}
+.news-card:hover .news-img img{transform:scale(1.06)}
+.news-date{
+  position:absolute;top:16px;left:16px;z-index:2;
+  background:rgba(255,255,255,.95);backdrop-filter:blur(10px);
+  padding:6px 12px;border-radius:999px;
+  font-size:12px;font-weight:700;color:var(--sky-ink);letter-spacing:.05em;
+}
+.news-body{padding:24px 26px 26px;flex:1;display:flex;flex-direction:column}
+.news-body h4{
+  font-family:'Fraunces',serif;font-size:22px;font-weight:600;color:var(--sky-ink);
+  margin-bottom:10px;letter-spacing:-.01em;line-height:1.2;
+}
+.news-body p{color:var(--ink-soft);font-size:14.5px;line-height:1.6;margin-bottom:14px;flex:1}
+.news-empty{
+  grid-column:span 3;text-align:center;padding:60px 30px;
+  background:rgba(255,255,255,.6);border-radius:24px;
+  border:2px dashed rgba(91,179,232,.3);color:var(--ink-soft);
+}
+.news-empty h4{color:var(--sky-ink);margin-bottom:10px;font-size:22px;font-family:'Fraunces',serif;font-weight:600}
+
 /* =============== CTA BANNER =============== */
 .cta-banner{
   background:linear-gradient(135deg,var(--sunset-gold) 0%,var(--sunset-peach) 35%,var(--sunset-coral) 70%,var(--sunset-rose) 100%);
@@ -859,6 +973,96 @@ footer::before{
 .top-fab.show{display:grid}
 .top-fab:hover{transform:translateY(-3px)}
 
+/* =============== WELCOME MODAL =============== */
+.modal-overlay{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(15,31,46,.55);backdrop-filter:blur(8px);
+  display:none;align-items:center;justify-content:center;
+  padding:24px;animation:fadeIn .3s ease;
+}
+.modal-overlay.show{display:flex}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.welcome-modal{
+  background:#fff;border-radius:28px;width:100%;max-width:720px;
+  max-height:90vh;overflow:hidden;display:flex;flex-direction:column;
+  box-shadow:0 50px 100px -20px rgba(15,31,46,.55);
+  animation:modalSlide .5s cubic-bezier(.2,.8,.2,1);
+  position:relative;
+}
+@keyframes modalSlide{from{opacity:0;transform:translateY(30px) scale(.96)}to{opacity:1;transform:none}}
+.welcome-head{
+  padding:30px 36px;background:var(--grad-sunset);color:#fff;position:relative;
+  display:flex;align-items:center;gap:16px;
+}
+.welcome-head h3{
+  font-family:'Fraunces',serif;font-size:32px;font-weight:600;letter-spacing:-.01em;
+  color:#fff;margin:0;
+}
+.welcome-head .crown{
+  width:52px;height:52px;border-radius:16px;
+  background:rgba(255,255,255,.2);backdrop-filter:blur(10px);
+  display:grid;place-items:center;color:#fff;font-size:26px;flex-shrink:0;
+  border:1px solid rgba(255,255,255,.35);
+}
+.welcome-close{
+  position:absolute;top:20px;right:20px;
+  width:38px;height:38px;border-radius:50%;
+  background:rgba(255,255,255,.2);color:#fff;font-size:20px;
+  display:grid;place-items:center;transition:.2s;
+}
+.welcome-close:hover{background:rgba(255,255,255,.35);transform:rotate(90deg)}
+.welcome-body{
+  padding:34px 36px;overflow-y:auto;overflow-x:hidden;
+  display:grid;gap:24px;
+}
+.welcome-block{display:flex;gap:16px;align-items:flex-start}
+.welcome-block-icon{
+  width:42px;height:42px;border-radius:12px;flex-shrink:0;
+  display:grid;place-items:center;font-weight:800;font-size:16px;
+  background:var(--sky-pale);color:var(--sky-ink);border:1px solid rgba(91,179,232,.25);
+}
+.welcome-block-body h4{
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:800;
+  letter-spacing:.15em;text-transform:uppercase;color:var(--sky-ink);margin-bottom:10px;
+}
+.welcome-block-body p{font-size:15px;color:var(--ink-soft);line-height:1.65;margin-bottom:8px}
+.welcome-block-body strong{color:var(--ink);font-weight:700}
+.welcome-phones{display:grid;gap:8px;margin-top:10px}
+.welcome-phone{
+  display:flex;align-items:center;gap:12px;padding:10px 14px;
+  background:var(--sky-pale);border-radius:12px;font-size:14px;
+  border:1px solid rgba(91,179,232,.2);transition:.2s;
+}
+.welcome-phone:hover{background:var(--sky-soft);transform:translateX(3px)}
+.welcome-phone-num{font-family:'Fraunces',serif;font-weight:700;color:var(--sky-ink);font-size:16px;letter-spacing:-.01em}
+.welcome-phone-name{color:var(--ink-soft);font-weight:500;font-size:13px}
+.welcome-phones-alert{
+  background:linear-gradient(135deg,var(--sky-pale),rgba(214,236,251,.5));
+  padding:12px 16px;border-radius:12px;font-size:13px;color:var(--sky-ink);font-weight:600;
+  border:1px solid rgba(91,179,232,.25);margin-top:10px;
+}
+.welcome-list{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+.welcome-list li{
+  font-size:14px;color:var(--ink-soft);line-height:1.55;padding:6px 0 6px 24px;
+  position:relative;
+}
+.welcome-list li::before{
+  content:"•";position:absolute;left:8px;top:6px;color:var(--sunset-coral);font-size:18px;font-weight:800;
+}
+.welcome-alert{
+  background:linear-gradient(135deg,rgba(245,178,74,.15),rgba(229,102,78,.12));
+  color:var(--sunset-coral);padding:12px 16px;border-radius:12px;
+  font-weight:700;font-size:14px;margin-top:12px;
+  border:1px solid rgba(229,102,78,.2);
+}
+.welcome-foot{
+  padding:20px 36px 28px;border-top:1px solid rgba(91,179,232,.12);
+  display:flex;gap:10px;justify-content:flex-end;align-items:center;flex-wrap:wrap;
+  background:var(--sky-pale);
+}
+.welcome-foot .ps{font-size:13px;color:var(--ink-soft);margin-right:auto;font-style:italic}
+.welcome-foot .btn{padding:12px 24px;font-size:13px}
+
 /* =============== RESPONSIVE =============== */
 @media (max-width:1100px){
   .pools-grid{grid-template-columns:repeat(6,1fr)}
@@ -872,6 +1076,11 @@ footer::before{
   .water-grid{grid-template-columns:1fr;gap:60px}
   .water-img-wrap{max-width:500px;margin:0 auto}
   .water-plaques{grid-template-columns:repeat(2,1fr)}
+  .info-grid{grid-template-columns:repeat(6,1fr)}
+  .info-card.span-6,.info-card.span-8{grid-column:span 6}
+  .info-card.span-4{grid-column:span 3}
+  .news-grid{grid-template-columns:repeat(2,1fr)}
+  .news-empty{grid-column:span 2}
   .section-head{grid-template-columns:1fr;gap:30px}
   .ritual-steps,.stats-grid{grid-template-columns:repeat(2,1fr)}
   .contacts-grid{grid-template-columns:1fr}
@@ -897,6 +1106,20 @@ footer::before{
   .water-plaques{grid-template-columns:1fr}
   .water-analogy{flex-direction:column;align-items:flex-start;gap:12px;text-align:left}
   .water-analogy-eq{font-size:36px}
+  .info-grid{grid-template-columns:1fr}
+  .info-card.span-6,.info-card.span-8,.info-card.span-4,.info-card.span-12{grid-column:span 1}
+  .info-pay-methods{grid-template-columns:repeat(2,1fr)}
+  .news-grid{grid-template-columns:1fr}
+  .news-empty{grid-column:span 1}
+  .welcome-modal{max-height:94vh;border-radius:22px}
+  .welcome-head{padding:22px 24px}
+  .welcome-head h3{font-size:24px}
+  .welcome-body{padding:26px 24px}
+  .welcome-foot{padding:18px 24px}
+  .welcome-foot .ps{display:none}
+  .info-times{grid-template-columns:1fr 1fr}
+  .info-phone-num{font-size:15px}
+  .info-phone-name{font-size:12px}
   .amen-grid{grid-template-columns:1fr}
   .ritual-steps,.stats-grid{grid-template-columns:1fr}
   .tabs{flex-direction:column;border-radius:22px}
@@ -945,15 +1168,14 @@ footer::before{
       <span>КАРА ДАЛА</span>
     </a>
     <ul class="nav-menu" id="navMenu">
-      <li><a href="/about">О нас</a></li>
-      <li><a href="/water" class="active">Вода и Бассейны</a></li>
-      <li><a href="/accommodation">Проживание</a></li>
-      <li><a href="/kitchen">Домашняя кухня</a></li>
-      <li><a href="/faq">Вопросы — ответы</a></li>
-      <li><a href="/contacts">Контакты</a></li>
+      <li><a href="#pools" class="active">Бассейны</a></li>
+      <li><a href="#info">Для гостей</a></li>
+      <li><a href="#news">Новости</a></li>
+      <li><a href="#contacts">Контакты</a></li>
+      <li><a href="#" onclick="openWelcome();document.getElementById('navMenu').classList.remove('open');return false">Правила</a></li>
     </ul>
     <div class="nav-cta">
-      <a href="tel:+77073355717" class="btn btn-ghost">+7 707 33-55-717</a>
+      <a href="tel:+77073355717" class="btn btn-ghost">+7 707 33 55 717</a>
       <a href="#booking" class="btn btn-primary">Забронировать</a>
       <button class="burger" onclick="document.getElementById('navMenu').classList.toggle('open')">
         <span></span><span></span><span></span>
@@ -1447,11 +1669,12 @@ footer::before{
           <h5>Локация</h5>
           <p>База отдыха «Кара Дала» на горячих источниках Чунджи расположена в 330 км от г. Алматы, в 63 км от с. Чунджа, Уйгурского района Алматинской области, 106 км трассы Аксай-Чунджа-Кольжат.</p>
         </div>
-        <div class="cc-card">
-          <h5>Телефоны</h5>
-          <a href="tel:+77073355717">+7 707 33-55-717 · WhatsApp</a>
-          <a href="tel:+77084426979">+7 708 442-69-79</a>
-          <a href="tel:+77277833713">+7 (72778) 33 713</a>
+        <div class="cc-card" data-hydrate="contact-phones">
+          <h5>Бронирование · будни 07:30–16:30</h5>
+          <a href="tel:+77073355717"><strong>+7 707 33 55 717</strong> · Менеджер Наталья</a>
+          <a href="tel:+77017652842"><strong>+7 701 76 52 842</strong> · Админ. Рахилям</a>
+          <a href="tel:+77478812973"><strong>+7 747 88 12 973</strong> · Админ. Зульфиям</a>
+          <a href="tel:+77277833713" style="margin-top:8px;padding-top:10px;border-top:1px solid rgba(91,179,232,.2);font-size:15px">+7 (72778) 33 713 · ресепшн</a>
         </div>
         <div class="cc-card">
           <h5>Почта и соцсети</h5>
@@ -1469,6 +1692,143 @@ footer::before{
       <div class="map-wrap">
         <iframe src="https://yandex.com/map-widget/v1/?um=constructor%3Afab4943ff817f11a04fb2494cb84ed94014c369df27940c51462fdae0cc26d4f&source=constructor&lang=ru_RU&scroll=false" loading="lazy"></iframe>
       </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GUEST INFO ============ -->
+<section class="guest-info" id="info">
+  <div class="container">
+    <div class="section-head-center">
+      <span class="eyebrow">Важная информация</span>
+      <h2 class="section-title">Для наших <em>гостей</em></h2>
+      <p class="section-lead">Всё, что нужно знать о бронировании, оплате, времени заезда и санитарных днях.</p>
+    </div>
+
+    <div class="info-grid" data-hydrate="info">
+      <!-- Phones -->
+      <div class="info-card accent span-6">
+        <div class="info-card-icon">☎</div>
+        <h4 data-field="phonesTitle">Бронирование номеров</h4>
+        <p data-field="phonesDesc">Звонки и <strong>WhatsApp</strong> в будние дни с <strong>07:30 до 16:30</strong>.</p>
+        <div class="info-phones" data-field="phones-list">
+          <a class="info-phone" href="tel:+77073355717">
+            <div><div class="info-phone-num">+7 707 33 55 717</div><span class="info-phone-name">Менеджер Наталья</span></div>
+          </a>
+          <a class="info-phone" href="tel:+77017652842">
+            <div><div class="info-phone-num">+7 701 76 52 842</div><span class="info-phone-name">Администратор Рахилям</span></div>
+          </a>
+          <a class="info-phone" href="tel:+77478812973">
+            <div><div class="info-phone-num">+7 747 88 12 973</div><span class="info-phone-name">Администратор Зульфиям</span></div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Check-in / check-out -->
+      <div class="info-card span-6">
+        <div class="info-card-icon">🕒</div>
+        <h4>Время заезда и выезда</h4>
+        <p>Заселение после 20:00 разрешается только при условии наличия <strong>оплаченной брони</strong> — заранее предупредите о позднем заезде. Оплата взимается за полные сутки.</p>
+        <div class="info-times">
+          <div class="info-time">
+            <div class="info-time-label">Заезд</div>
+            <div class="info-time-value" data-field="checkIn">15<small>:00</small></div>
+          </div>
+          <div class="info-time">
+            <div class="info-time-label">Выезд</div>
+            <div class="info-time-value" data-field="checkOut">12<small>:00</small></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Payment -->
+      <div class="info-card span-8">
+        <div class="info-card-icon">₸</div>
+        <h4>Оплата — 100% заранее</h4>
+        <p>Оплата за проживание в размере <strong>100%</strong> осуществляется <strong>до заселения</strong> в номер — с указанием номера брони любым из способов:</p>
+        <div class="info-pay-methods">
+          <div class="info-pay-tag">karadala.kz<small>сайт</small></div>
+          <div class="info-pay-tag">Kaspi.kz<small>приложение</small></div>
+          <div class="info-pay-tag">Homebank.kz<small>сайт и приложение</small></div>
+          <div class="info-pay-tag">Халык банк<small>кассы и терминалы</small></div>
+          <div class="info-pay-tag">Банковский перевод<small>из любого банка</small></div>
+          <div class="info-pay-tag">Карта при заселении<small>круглосуточно</small></div>
+        </div>
+        <div class="info-hours">⏱ Приём платежей — круглосуточно</div>
+      </div>
+
+      <!-- Sanitary days -->
+      <div class="info-card span-4">
+        <div class="info-card-icon">💧</div>
+        <h4>Санитарные дни</h4>
+        <p><strong>Среда и четверг</strong> — по очереди спускается вода в бассейнах для полной санитарной обработки.</p>
+        <p>В эти дни гостям доступны <strong>три из семи бассейнов</strong>.</p>
+      </div>
+
+      <!-- WiFi -->
+      <div class="info-card span-6">
+        <div class="info-card-icon">📶</div>
+        <h4>Интернет / Wi-Fi</h4>
+        <p>Бесплатный Wi-Fi работает <strong>на всей территории</strong> базы отдыха «Кара Дала» — в номерах, коттеджах, столовой и у бассейнов.</p>
+      </div>
+
+      <!-- News subscribe -->
+      <div class="info-card span-6">
+        <div class="info-card-icon">✉</div>
+        <h4>Новости и соцсети</h4>
+        <p>Все новости курорта публикуются на сайте и в наших соцсетях. Подпишитесь, чтобы не пропустить спецпредложения и сезонные скидки.</p>
+        <div style="display:flex;gap:10px;margin-top:14px">
+          <a class="social" href="https://www.instagram.com/kara.dala.hotsprings/">IG</a>
+          <a class="social" href="https://www.facebook.com/svetlana.akhmedova.75">FB</a>
+          <a class="social" href="https://vk.com/kara_dala_hotsprings">VK</a>
+          <a class="social" href="https://wa.me/77073355717">WA</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ NEWS ============ -->
+<section class="news-section" id="news">
+  <div class="container">
+    <div class="section-head-center">
+      <span class="eyebrow">Новости курорта</span>
+      <h2 class="section-title">Что <em>нового</em></h2>
+      <p class="section-lead">Сезонные акции, обновления инфраструктуры и события на базе отдыха.</p>
+    </div>
+
+    <div class="news-grid" id="newsGrid" data-hydrate="news">
+      <!-- default demo cards, replaced from localStorage if admin added news -->
+      <article class="news-card">
+        <div class="news-img">
+          <span class="news-date">Сезон 2026</span>
+          <img src="img/drone.jpg" alt="Сезон открыт">
+        </div>
+        <div class="news-body">
+          <h4>Летний сезон 2026 — открыт</h4>
+          <p>Все 8 термальных бассейнов готовы принимать гостей. Цветущий сад, зелёные беседки, мангалы — приезжайте с семьёй и друзьями.</p>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="news-img">
+          <span class="news-date">Прайс · Февр–Май</span>
+          <img src="img/facade.jpg" alt="Прайс-лист">
+        </div>
+        <div class="news-body">
+          <h4>Новый прайс-лист</h4>
+          <p>Актуальные цены на проживание и бассейны на период с февраля по май 2026 года — скачайте файл в разделе «Контакты».</p>
+        </div>
+      </article>
+      <article class="news-card">
+        <div class="news-img">
+          <span class="news-date">Важно</span>
+          <img src="img/pool-main.jpg" alt="Санитарные дни">
+        </div>
+        <div class="news-body">
+          <h4>Санитарные дни: среда и четверг</h4>
+          <p>Напоминаем: по средам и четвергам проводится санитарная обработка бассейнов. Гостям доступны 3 из 7 чаш.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -1517,9 +1877,106 @@ footer::before{
   </div>
   <div class="footer-bottom">
     <div>2026 © Кара Дала · Термальные источники Чунджи</div>
-    <div>Сделано с ♥ в Казахстане</div>
+    <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+      <a href="admin.html" style="color:rgba(255,246,231,.55);font-size:12px">Вход администратора</a>
+      <span>Сделано с ♥ в Казахстане</span>
+    </div>
   </div>
 </footer>
+
+<!-- ============ WELCOME MODAL ============ -->
+<div class="modal-overlay" id="welcomeModal" onclick="if(event.target===this)closeWelcome()">
+  <div class="welcome-modal" role="dialog" aria-labelledby="welcomeTitle">
+    <div class="welcome-head">
+      <div class="crown">✦</div>
+      <h3 id="welcomeTitle">Уважаемые гости!</h3>
+      <button class="welcome-close" onclick="closeWelcome()" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="welcome-body" data-hydrate="welcomeBody">
+      <!-- 1. Booking phones -->
+      <div class="welcome-block">
+        <div class="welcome-block-icon">☎</div>
+        <div class="welcome-block-body">
+          <h4>Бронирование номеров</h4>
+          <p>По вопросам <strong>БРОНИРОВАНИЯ</strong> номеров обращаться по телефонам <strong>(звонки / WhatsApp)</strong> в будние дни с <strong>07:30 до 16:30</strong>:</p>
+          <div class="welcome-phones" data-hydrate="phones">
+            <a class="welcome-phone" href="tel:+77073355717">
+              <span class="welcome-phone-num">+7 707 33 55 717</span>
+              <span class="welcome-phone-name">Менеджер Наталья</span>
+            </a>
+            <a class="welcome-phone" href="tel:+77017652842">
+              <span class="welcome-phone-num">+7 701 76 52 842</span>
+              <span class="welcome-phone-name">Администратор Рахилям</span>
+            </a>
+            <a class="welcome-phone" href="tel:+77478812973">
+              <span class="welcome-phone-num">+7 747 88 12 973</span>
+              <span class="welcome-phone-name">Администратор Зульфиям</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Payment -->
+      <div class="welcome-block">
+        <div class="welcome-block-icon">₸</div>
+        <div class="welcome-block-body">
+          <h4>Оплата</h4>
+          <p>Оплата за проживание <strong>В РАЗМЕРЕ 100%</strong> осуществляется <strong>заранее</strong> до заселения в номер. Её можно производить <strong>с указанием номера брони</strong> следующими способами:</p>
+          <ul class="welcome-list">
+            <li>На сайте <strong>www.karadala.kz</strong></li>
+            <li>В приложении <strong>Kaspi.kz</strong></li>
+            <li>В приложении и на сайте <strong>Homebank.kz</strong></li>
+            <li>Через кассы и терминалы <strong>Халык банка</strong></li>
+            <li>Банковским переводом из любого банка</li>
+            <li>Банковской картой при заселении</li>
+          </ul>
+          <div class="welcome-alert">⏱ Приём платежей осуществляется круглосуточно</div>
+        </div>
+      </div>
+
+      <!-- 3. Check-in / check-out -->
+      <div class="welcome-block">
+        <div class="welcome-block-icon">🕒</div>
+        <div class="welcome-block-body">
+          <h4>Время заезда и выезда</h4>
+          <p>Время заезда — <strong>15:00</strong>, выезда — <strong>12:00</strong>. Заселение после 20:00 разрешается только при условии наличия оплаченной брони, и при этом нужно обязательно заранее предупредить о позднем заезде. Оплата взимается за полные сутки.</p>
+        </div>
+      </div>
+
+      <!-- 4. Sanitary days -->
+      <div class="welcome-block">
+        <div class="welcome-block-icon">💧</div>
+        <div class="welcome-block-body">
+          <h4>Санитарные дни</h4>
+          <p><strong>Среда и четверг</strong> — санитарные дни, в которые по очереди спускается вода в бассейнах для полной санитарной обработки. В эти дни гостям доступны <strong>три из семи бассейнов</strong>.</p>
+        </div>
+      </div>
+
+      <!-- 5. WiFi -->
+      <div class="welcome-block">
+        <div class="welcome-block-icon">📶</div>
+        <div class="welcome-block-body">
+          <h4>Интернет / Wi-Fi</h4>
+          <p>Интернет/WIFI работает на всей территории базы отдыха «Кара Дала».</p>
+        </div>
+      </div>
+
+      <!-- 6. News -->
+      <div class="welcome-block">
+        <div class="welcome-block-icon">✉</div>
+        <div class="welcome-block-body">
+          <h4>Новости</h4>
+          <p>Все новости публикуются на <strong>сайте</strong> и в <strong>соц. сетях</strong>. Приятного отдыха!</p>
+        </div>
+      </div>
+    </div>
+    <div class="welcome-foot">
+      <span class="ps">Будем рады видеть вас</span>
+      <a href="#booking" class="btn btn-primary" onclick="closeWelcome()">Забронировать</a>
+      <button class="btn btn-ghost" onclick="closeWelcome()">Закрыть</button>
+    </div>
+  </div>
+</div>
 
 <!-- ============ FLOATING ============ -->
 <a href="https://wa.me/77073355717" class="whatsapp-fab" aria-label="WhatsApp" target="_blank">
@@ -1574,6 +2031,72 @@ const t=new Date().toISOString().split('T')[0];
 const tm=new Date(Date.now()+86400000).toISOString().split('T')[0];
 const d=document.querySelectorAll('input[type=date]');
 if(d[0])d[0].value=t;if(d[1])d[1].value=tm;
+
+// ===== Welcome Modal =====
+function openWelcome(){document.getElementById('welcomeModal').classList.add('show');document.body.style.overflow='hidden'}
+function closeWelcome(){document.getElementById('welcomeModal').classList.remove('show');document.body.style.overflow='';localStorage.setItem('karadala_welcome_seen','1')}
+if(!localStorage.getItem('karadala_welcome_seen')){setTimeout(()=>openWelcome(),1200)}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeWelcome()});
+
+// ===== Hydration from localStorage (admin-editable content) =====
+(function hydrate(){
+  // News
+  try{
+    const news=JSON.parse(localStorage.getItem('karadala_news')||'null');
+    if(Array.isArray(news)){
+      const grid=document.getElementById('newsGrid');
+      if(grid){
+        if(news.length===0){
+          grid.innerHTML='<div class="news-empty"><h4>Новостей пока нет</h4><p>Следите за обновлениями — скоро здесь появятся свежие записи.</p></div>';
+        } else {
+          grid.innerHTML=news.map(n=>`
+            <article class="news-card">
+              <div class="news-img">
+                ${n.date?`<span class="news-date">${escape(n.date)}</span>`:''}
+                <img src="${escape(n.image||'img/pool-main.jpg')}" alt="${escape(n.title||'')}">
+              </div>
+              <div class="news-body">
+                <h4>${escape(n.title||'')}</h4>
+                <p>${escape(n.excerpt||'')}</p>
+              </div>
+            </article>
+          `).join('');
+        }
+      }
+    }
+  }catch(e){console.warn('news hydrate failed',e)}
+
+  // Contacts
+  try{
+    const c=JSON.parse(localStorage.getItem('karadala_contacts')||'null');
+    if(c){
+      const block=document.querySelector('[data-hydrate="contact-phones"]');
+      if(block && c.phones){
+        const header=c.hoursLabel||'Бронирование · будни 07:30–16:30';
+        const main=c.phones.map(p=>`<a href="tel:${escape((p.number||'').replace(/\s/g,''))}"><strong>${escape(p.number||'')}</strong> · ${escape(p.name||'')}</a>`).join('');
+        const extra=c.extra?`<a href="tel:${escape(c.extra.number.replace(/\s/g,''))}" style="margin-top:8px;padding-top:10px;border-top:1px solid rgba(91,179,232,.2);font-size:15px">${escape(c.extra.number)} · ${escape(c.extra.label||'')}</a>`:'';
+        block.innerHTML=`<h5>${escape(header)}</h5>${main}${extra}`;
+      }
+      if(c.email){
+        document.querySelectorAll('a[href^="mailto:"]').forEach(a=>{
+          a.href='mailto:'+c.email; a.textContent=c.email;
+        });
+      }
+    }
+  }catch(e){console.warn('contacts hydrate failed',e)}
+
+  // Info texts
+  try{
+    const info=JSON.parse(localStorage.getItem('karadala_info')||'null');
+    if(info){
+      const set=(sel,val)=>{const el=document.querySelector(sel); if(el && val) el.innerHTML=val};
+      if(info.checkIn){const el=document.querySelector('[data-field="checkIn"]'); if(el) el.innerHTML=info.checkIn.split(':')[0]+'<small>:'+(info.checkIn.split(':')[1]||'00')+'</small>'}
+      if(info.checkOut){const el=document.querySelector('[data-field="checkOut"]'); if(el) el.innerHTML=info.checkOut.split(':')[0]+'<small>:'+(info.checkOut.split(':')[1]||'00')+'</small>'}
+    }
+  }catch(e){console.warn('info hydrate failed',e)}
+
+  function escape(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+})();
 </script>
 </body>
 </html>

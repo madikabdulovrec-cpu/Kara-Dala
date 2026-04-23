@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Админ-панель · Кара Дала</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;font-size:15px;line-height:1.6;
+  color:#0F1F2E;background:#FDF4E8;min-height:100vh;-webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font-family:inherit;font-size:inherit}
+h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+
+:root{
+  --sky:#87CEEB;--sky-deep:#5BB3E8;--sky-soft:#D6ECFB;--sky-pale:#EDF6FC;
+  --sky-ink:#1E5A8F;--sky-deeper:#12436E;
+  --sunset-gold:#F5B24A;--sunset-peach:#F28A5E;--sunset-coral:#E5664E;
+  --sunset-plum:#8D6A9E;
+  --ink:#0F1F2E;--ink-soft:#4A5A6B;
+  --vanilla:#FDF4E8;--cream:#FCE9D5;
+  --grad-sunset:linear-gradient(135deg,#F5B24A 0%,#F28A5E 45%,#E5664E 100%);
+}
+
+/* =============== LOGIN =============== */
+.login-screen{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  padding:24px;position:relative;overflow:hidden;
+  background:
+    radial-gradient(ellipse at 20% 20%,rgba(135,206,235,.35),transparent 55%),
+    radial-gradient(ellipse at 80% 80%,rgba(245,178,74,.3),transparent 55%),
+    var(--vanilla);
+}
+.login-card{
+  width:100%;max-width:440px;background:#fff;border-radius:28px;
+  padding:48px 40px;box-shadow:0 40px 100px -30px rgba(30,90,143,.35);
+  border:1px solid rgba(91,179,232,.15);position:relative;z-index:2;
+}
+.login-logo{
+  display:flex;align-items:center;gap:12px;margin-bottom:30px;
+  font-family:'Fraunces',serif;font-size:24px;font-weight:700;
+  color:var(--sky-ink);letter-spacing:2px;
+}
+.login-logo-mark{
+  width:48px;height:48px;border-radius:50%;
+  background:var(--grad-sunset);color:#fff;
+  display:grid;place-items:center;font-size:22px;font-style:italic;font-weight:700;
+  box-shadow:0 8px 24px -6px rgba(229,102,78,.45);transform:rotate(-6deg);
+}
+.login-card h1{font-size:32px;margin-bottom:8px;color:var(--ink)}
+.login-card .lead{color:var(--ink-soft);margin-bottom:30px}
+.login-label{
+  display:block;font-size:12px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--sky-ink);margin-bottom:8px;
+}
+.login-input{
+  width:100%;padding:14px 18px;border-radius:14px;
+  border:2px solid rgba(91,179,232,.2);background:var(--sky-pale);
+  font-size:16px;font-weight:600;color:var(--sky-ink);transition:.2s;margin-bottom:20px;
+}
+.login-input:focus{outline:none;border-color:var(--sky-deep);background:#fff;box-shadow:0 0 0 4px rgba(91,179,232,.15)}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:14px 24px;border-radius:999px;font-weight:700;font-size:14px;
+  letter-spacing:.02em;border:none;cursor:pointer;transition:.25s;text-align:center;
+}
+.btn-primary{
+  background:var(--grad-sunset);color:#fff;
+  box-shadow:0 10px 24px -6px rgba(229,102,78,.5);width:100%;padding:16px;
+}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 30px -6px rgba(229,102,78,.6)}
+.btn-ghost{background:transparent;color:var(--sky-ink);border:2px solid rgba(91,179,232,.3)}
+.btn-ghost:hover{background:var(--sky-pale);border-color:var(--sky-deep)}
+.btn-sm{padding:8px 16px;font-size:12px}
+.btn-danger{background:#fff;color:var(--sunset-coral);border:2px solid rgba(229,102,78,.25)}
+.btn-danger:hover{background:var(--sunset-coral);color:#fff;border-color:var(--sunset-coral)}
+.login-error{
+  background:rgba(229,102,78,.1);border:1px solid rgba(229,102,78,.3);
+  color:var(--sunset-coral);padding:12px 14px;border-radius:12px;font-size:13px;
+  margin-bottom:16px;display:none;font-weight:600;
+}
+.login-error.show{display:block}
+.login-hint{font-size:12px;color:var(--ink-soft);margin-top:14px;text-align:center}
+.login-back{display:block;margin-top:24px;text-align:center;font-size:13px;color:var(--sky-ink);font-weight:600}
+.login-back:hover{color:var(--sunset-coral)}
+
+/* =============== DASHBOARD =============== */
+.dashboard{display:none;min-height:100vh}
+.dashboard.active{display:grid;grid-template-columns:260px 1fr}
+.sidebar{
+  background:linear-gradient(180deg,var(--sky-deeper) 0%,var(--sky-ink) 60%,var(--sunset-plum) 100%);
+  color:#fff;padding:30px 22px;display:flex;flex-direction:column;gap:6px;
+  position:sticky;top:0;height:100vh;overflow-y:auto;
+}
+.sidebar-logo{
+  display:flex;align-items:center;gap:12px;margin-bottom:30px;padding:0 8px;
+  font-family:'Fraunces',serif;font-size:20px;font-weight:700;letter-spacing:2px;
+}
+.sidebar-logo-mark{
+  width:40px;height:40px;border-radius:50%;background:var(--grad-sunset);color:#fff;
+  display:grid;place-items:center;font-size:18px;font-style:italic;font-weight:700;
+}
+.sidebar-title{
+  font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--sunset-gold);padding:0 12px;margin:20px 0 10px;
+}
+.nav-link{
+  display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:12px;
+  color:rgba(255,255,255,.75);font-weight:600;font-size:14px;cursor:pointer;transition:.2s;
+}
+.nav-link:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-link.active{background:rgba(255,255,255,.12);color:#fff}
+.nav-link .nav-icon{
+  width:26px;height:26px;border-radius:8px;
+  background:rgba(255,255,255,.1);display:grid;place-items:center;font-size:13px;font-weight:800;
+}
+.nav-link.active .nav-icon{background:var(--sunset-gold);color:var(--ink)}
+.sidebar-foot{margin-top:auto;padding-top:20px;border-top:1px solid rgba(255,255,255,.1)}
+
+.main{padding:32px 40px;max-width:1200px}
+.page-head{
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;
+  margin-bottom:30px;
+}
+.page-head h2{font-size:32px;color:var(--ink)}
+.page-head .lead{color:var(--ink-soft);margin-top:4px;font-size:14px}
+
+.panel{display:none}
+.panel.active{display:block;animation:fadeIn .3s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.card{
+  background:#fff;border-radius:22px;padding:28px;margin-bottom:20px;
+  box-shadow:0 8px 25px -12px rgba(30,90,143,.15);border:1px solid rgba(91,179,232,.1);
+}
+.card h3{font-size:20px;margin-bottom:6px;color:var(--ink)}
+.card .sub{color:var(--ink-soft);font-size:13px;margin-bottom:20px}
+
+.form-row{display:grid;gap:16px;margin-bottom:16px}
+.form-row.grid-2{grid-template-columns:1fr 1fr}
+.form-row.grid-3{grid-template-columns:1fr 1fr 1fr}
+.field-label{
+  font-size:11px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--sky-ink);margin-bottom:6px;display:block;
+}
+.field-input,.field-textarea,.field-select{
+  width:100%;padding:12px 14px;border-radius:12px;
+  border:1.5px solid rgba(91,179,232,.2);background:var(--sky-pale);
+  font-size:14.5px;color:var(--ink);transition:.2s;font-weight:500;
+}
+.field-textarea{min-height:100px;resize:vertical;font-family:inherit}
+.field-input:focus,.field-textarea:focus,.field-select:focus{outline:none;border-color:var(--sky-deep);background:#fff;box-shadow:0 0 0 3px rgba(91,179,232,.1)}
+
+.phones-editor{display:grid;gap:10px}
+.phone-row{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;align-items:center}
+.phone-row .field-input{margin:0}
+
+.news-list{display:grid;gap:14px;margin-top:16px}
+.news-item{
+  background:var(--sky-pale);border:1px solid rgba(91,179,232,.2);
+  border-radius:14px;padding:16px 18px;
+  display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;
+}
+.news-item-info{min-width:0}
+.news-item-info h4{font-family:'Fraunces',serif;font-size:16px;font-weight:600;color:var(--sky-ink);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.news-item-info .news-item-meta{font-size:12px;color:var(--ink-soft);font-weight:600}
+
+.success{
+  background:linear-gradient(135deg,rgba(135,206,235,.2),rgba(214,236,251,.3));
+  border:1px solid rgba(91,179,232,.35);color:var(--sky-ink);
+  padding:14px 18px;border-radius:14px;font-weight:600;font-size:14px;margin-bottom:16px;display:none;
+}
+.success.show{display:flex;align-items:center;gap:10px;animation:fadeIn .3s ease}
+.success::before{content:"✓";width:26px;height:26px;border-radius:50%;background:var(--sky-deep);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800;flex-shrink:0}
+
+.btn-row{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap}
+
+.mobile-menu-toggle{
+  display:none;position:fixed;top:14px;left:14px;z-index:100;
+  width:44px;height:44px;border-radius:12px;
+  background:var(--sky-ink);color:#fff;place-items:center;cursor:pointer;
+}
+.mobile-menu-toggle.visible{display:grid}
+
+@media (max-width:900px){
+  .dashboard.active{grid-template-columns:1fr}
+  .sidebar{
+    position:fixed;top:0;left:-280px;width:260px;height:100vh;z-index:99;
+    transition:.3s cubic-bezier(.2,.8,.2,1);
+  }
+  .sidebar.open{left:0;box-shadow:0 0 50px rgba(0,0,0,.3)}
+  .main{padding:70px 20px 40px}
+  .mobile-menu-toggle{display:grid}
+  .form-row.grid-2,.form-row.grid-3{grid-template-columns:1fr}
+  .phone-row{grid-template-columns:1fr}
+  .news-item{grid-template-columns:1fr;gap:10px}
+  .page-head h2{font-size:24px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div class="login-screen" id="loginScreen">
+  <div class="login-card">
+    <div class="login-logo">
+      <span class="login-logo-mark">К</span>
+      <span>КАРА ДАЛА</span>
+    </div>
+    <h1>Вход в админ-панель</h1>
+    <p class="lead">Введите пароль для управления контентом сайта.</p>
+    <div class="login-error" id="loginError">Неверный пароль</div>
+    <form onsubmit="return doLogin(event)">
+      <label class="login-label">Пароль</label>
+      <input type="password" class="login-input" id="password" placeholder="••••••••" autofocus required>
+      <button type="submit" class="btn btn-primary">Войти →</button>
+    </form>
+    <p class="login-hint">Пароль по умолчанию: <strong>karadala2026</strong></p>
+    <a href="index.html" class="login-back">← Вернуться на сайт</a>
+  </div>
+</div>
+
+<!-- ============ DASHBOARD ============ -->
+<div class="dashboard" id="dashboard">
+  <button class="mobile-menu-toggle" id="menuToggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span class="sidebar-logo-mark">К</span>
+      <span>КАРА ДАЛА</span>
+    </div>
+
+    <div class="sidebar-title">Управление</div>
+    <div class="nav-link active" data-panel="news" onclick="switchPanel('news')">
+      <span class="nav-icon">№</span><span>Новости</span>
+    </div>
+    <div class="nav-link" data-panel="contacts" onclick="switchPanel('contacts')">
+      <span class="nav-icon">☎</span><span>Контакты</span>
+    </div>
+    <div class="nav-link" data-panel="info" onclick="switchPanel('info')">
+      <span class="nav-icon">ⓘ</span><span>Информация</span>
+    </div>
+    <div class="nav-link" data-panel="export" onclick="switchPanel('export')">
+      <span class="nav-icon">⇅</span><span>Экспорт / Импорт</span>
+    </div>
+
+    <div class="sidebar-foot">
+      <a href="index.html" class="nav-link" style="color:rgba(255,255,255,.9)"><span class="nav-icon">↗</span><span>Открыть сайт</span></a>
+      <div class="nav-link" onclick="logout()"><span class="nav-icon">⊗</span><span>Выйти</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <!-- ===== NEWS PANEL ===== -->
+    <div class="panel active" id="panel-news">
+      <div class="page-head">
+        <div>
+          <h2>Новости курорта</h2>
+          <div class="lead">Добавляйте новости и спецпредложения — они появятся на сайте в разделе «Новости курорта».</div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="openNewsForm()">+ Добавить новость</button>
+      </div>
+
+      <div class="success" id="newsSuccess"></div>
+
+      <div class="card" id="newsForm" style="display:none">
+        <h3 id="newsFormTitle">Новая новость</h3>
+        <div class="sub">Заполните поля и сохраните — новость сразу появится на сайте.</div>
+
+        <input type="hidden" id="newsId">
+        <div class="form-row">
+          <div>
+            <label class="field-label">Заголовок</label>
+            <input type="text" class="field-input" id="newsTitle" placeholder="Например: Летний сезон открыт" required>
+          </div>
+        </div>
+        <div class="form-row grid-2">
+          <div>
+            <label class="field-label">Дата / Метка</label>
+            <input type="text" class="field-input" id="newsDate" placeholder="Сезон 2026 / 15 июля / Акция">
+          </div>
+          <div>
+            <label class="field-label">URL изображения</label>
+            <input type="text" class="field-input" id="newsImage" placeholder="img/pool-main.jpg" value="img/pool-main.jpg">
+          </div>
+        </div>
+        <div class="form-row">
+          <div>
+            <label class="field-label">Краткое описание</label>
+            <textarea class="field-textarea" id="newsExcerpt" placeholder="Короткий анонс (2–3 предложения)"></textarea>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="saveNews()">Сохранить</button>
+          <button class="btn btn-ghost" onclick="closeNewsForm()">Отмена</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Опубликованные</h3>
+        <div class="sub">Щелкните по новости, чтобы редактировать.</div>
+        <div class="news-list" id="newsList"></div>
+      </div>
+    </div>
+
+    <!-- ===== CONTACTS PANEL ===== -->
+    <div class="panel" id="panel-contacts">
+      <div class="page-head">
+        <div>
+          <h2>Контакты</h2>
+          <div class="lead">Телефоны для бронирования, email и часы работы.</div>
+        </div>
+      </div>
+      <div class="success" id="contactsSuccess"></div>
+      <div class="card">
+        <h3>Часы работы</h3>
+        <div class="form-row">
+          <div>
+            <label class="field-label">Часы работы (подпись)</label>
+            <input type="text" class="field-input" id="hoursLabel" placeholder="Бронирование · будни 07:30–16:30">
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Телефоны сотрудников</h3>
+        <div class="sub">Выводятся в блоке «Для гостей» и в контактах.</div>
+        <div class="phones-editor" id="phonesEditor"></div>
+        <div class="btn-row">
+          <button class="btn btn-ghost btn-sm" onclick="addPhone()">+ Добавить телефон</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Дополнительный контакт</h3>
+        <div class="form-row grid-2">
+          <div>
+            <label class="field-label">Номер (ресепшн)</label>
+            <input type="text" class="field-input" id="extraNumber" placeholder="+7 (72778) 33 713">
+          </div>
+          <div>
+            <label class="field-label">Подпись</label>
+            <input type="text" class="field-input" id="extraLabel" placeholder="ресепшн">
+          </div>
+        </div>
+        <div class="form-row grid-2">
+          <div>
+            <label class="field-label">Email</label>
+            <input type="email" class="field-input" id="emailField" placeholder="info@karadala.kz">
+          </div>
+          <div>
+            <label class="field-label">WhatsApp</label>
+            <input type="text" class="field-input" id="whatsappField" placeholder="77073355717">
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="saveContacts()">Сохранить изменения</button>
+        <button class="btn btn-ghost" onclick="resetContacts()">Сбросить к умолчанию</button>
+      </div>
+    </div>
+
+    <!-- ===== INFO PANEL ===== -->
+    <div class="panel" id="panel-info">
+      <div class="page-head">
+        <div>
+          <h2>Информация для гостей</h2>
+          <div class="lead">Время заезда, санитарные дни, Wi-Fi.</div>
+        </div>
+      </div>
+      <div class="success" id="infoSuccess"></div>
+      <div class="card">
+        <h3>Заезд и выезд</h3>
+        <div class="form-row grid-2">
+          <div>
+            <label class="field-label">Время заезда</label>
+            <input type="text" class="field-input" id="checkIn" placeholder="15:00">
+          </div>
+          <div>
+            <label class="field-label">Время выезда</label>
+            <input type="text" class="field-input" id="checkOut" placeholder="12:00">
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Санитарные дни</h3>
+        <div class="form-row">
+          <div>
+            <label class="field-label">Дни недели</label>
+            <input type="text" class="field-input" id="sanitaryDays" placeholder="Среда и четверг">
+          </div>
+        </div>
+        <div class="form-row grid-2">
+          <div>
+            <label class="field-label">Доступно бассейнов</label>
+            <input type="text" class="field-input" id="poolsAvail" placeholder="три из семи">
+          </div>
+          <div>
+            <label class="field-label">Wi-Fi (описание)</label>
+            <input type="text" class="field-input" id="wifiText" placeholder="на всей территории">
+          </div>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn btn-primary" onclick="saveInfo()">Сохранить</button>
+      </div>
+    </div>
+
+    <!-- ===== EXPORT PANEL ===== -->
+    <div class="panel" id="panel-export">
+      <div class="page-head">
+        <div>
+          <h2>Экспорт / Импорт</h2>
+          <div class="lead">Данные хранятся в браузере. Экспортируйте JSON, чтобы перенести на другое устройство.</div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Экспорт всех данных</h3>
+        <div class="sub">Скачайте JSON-файл со всеми новостями, контактами и настройками.</div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="exportData()">⤓ Скачать JSON</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Импорт данных</h3>
+        <div class="sub">Загрузите ранее сохранённый JSON, чтобы восстановить/перенести данные.</div>
+        <input type="file" id="importFile" accept="application/json" style="margin-top:10px">
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="importData()">⤒ Импортировать</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3 style="color:var(--sunset-coral)">Сбросить всё</h3>
+        <div class="sub">Удалить все новости, контакты и настройки — вернуть сайт к значениям по умолчанию.</div>
+        <div class="btn-row">
+          <button class="btn btn-danger" onclick="resetAll()">Сбросить все данные</button>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+const PASSWORD='karadala2026';
+const STORAGE={news:'karadala_news',contacts:'karadala_contacts',info:'karadala_info'};
+
+// ===== AUTH =====
+function doLogin(e){
+  e.preventDefault();
+  const p=document.getElementById('password').value;
+  if(p===PASSWORD){
+    sessionStorage.setItem('karadala_admin','1');
+    showDashboard();
+  }else{
+    document.getElementById('loginError').classList.add('show');
+    document.getElementById('password').value='';
+  }
+  return false;
+}
+function logout(){sessionStorage.removeItem('karadala_admin');location.reload()}
+function showDashboard(){
+  document.getElementById('loginScreen').style.display='none';
+  document.getElementById('dashboard').classList.add('active');
+  loadAll();
+}
+if(sessionStorage.getItem('karadala_admin')==='1')showDashboard();
+
+// ===== PANELS =====
+function switchPanel(name){
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.toggle('active',l.dataset.panel===name));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+name));
+  document.getElementById('sidebar').classList.remove('open');
+}
+
+// ===== NEWS =====
+function getNews(){try{return JSON.parse(localStorage.getItem(STORAGE.news)||'null')||defaultNews()}catch(e){return defaultNews()}}
+function defaultNews(){return [
+  {id:1,title:'Летний сезон 2026 — открыт',date:'Сезон 2026',image:'img/drone.jpg',excerpt:'Все 8 термальных бассейнов готовы принимать гостей. Цветущий сад, зелёные беседки, мангалы — приезжайте с семьёй и друзьями.'},
+  {id:2,title:'Новый прайс-лист',date:'Прайс · Февр–Май',image:'img/facade.jpg',excerpt:'Актуальные цены на проживание и бассейны на период с февраля по май 2026 года — скачайте файл в разделе «Контакты».'},
+  {id:3,title:'Санитарные дни: среда и четверг',date:'Важно',image:'img/pool-main.jpg',excerpt:'Напоминаем: по средам и четвергам проводится санитарная обработка бассейнов. Гостям доступны 3 из 7 чаш.'},
+]}
+function renderNewsList(){
+  const list=getNews();
+  const el=document.getElementById('newsList');
+  if(list.length===0){el.innerHTML='<p style="color:var(--ink-soft);padding:20px 0">Новостей пока нет. Добавьте первую.</p>';return}
+  el.innerHTML=list.map(n=>`
+    <div class="news-item">
+      <div class="news-item-info">
+        <h4>${escapeHtml(n.title)}</h4>
+        <div class="news-item-meta">${escapeHtml(n.date||'—')}</div>
+      </div>
+      <button class="btn btn-ghost btn-sm" onclick="editNews(${n.id})">Править</button>
+      <button class="btn btn-danger btn-sm" onclick="deleteNews(${n.id})">Удалить</button>
+    </div>
+  `).join('');
+}
+function openNewsForm(){
+  document.getElementById('newsFormTitle').textContent='Новая новость';
+  document.getElementById('newsId').value='';
+  document.getElementById('newsTitle').value='';
+  document.getElementById('newsDate').value='';
+  document.getElementById('newsImage').value='img/pool-main.jpg';
+  document.getElementById('newsExcerpt').value='';
+  document.getElementById('newsForm').style.display='block';
+  document.getElementById('newsTitle').focus();
+}
+function closeNewsForm(){document.getElementById('newsForm').style.display='none'}
+function editNews(id){
+  const n=getNews().find(x=>x.id===id); if(!n)return;
+  document.getElementById('newsFormTitle').textContent='Редактировать';
+  document.getElementById('newsId').value=n.id;
+  document.getElementById('newsTitle').value=n.title||'';
+  document.getElementById('newsDate').value=n.date||'';
+  document.getElementById('newsImage').value=n.image||'';
+  document.getElementById('newsExcerpt').value=n.excerpt||'';
+  document.getElementById('newsForm').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function saveNews(){
+  const title=document.getElementById('newsTitle').value.trim();
+  if(!title){alert('Введите заголовок');return}
+  const list=getNews();
+  const id=document.getElementById('newsId').value;
+  const data={
+    id:id?Number(id):Date.now(),
+    title,
+    date:document.getElementById('newsDate').value.trim(),
+    image:document.getElementById('newsImage').value.trim()||'img/pool-main.jpg',
+    excerpt:document.getElementById('newsExcerpt').value.trim(),
+  };
+  const idx=list.findIndex(x=>x.id===data.id);
+  if(idx>=0)list[idx]=data; else list.unshift(data);
+  localStorage.setItem(STORAGE.news,JSON.stringify(list));
+  closeNewsForm();
+  renderNewsList();
+  flash('newsSuccess','Новость сохранена');
+}
+function deleteNews(id){
+  if(!confirm('Удалить новость?'))return;
+  const list=getNews().filter(n=>n.id!==id);
+  localStorage.setItem(STORAGE.news,JSON.stringify(list));
+  renderNewsList();
+  flash('newsSuccess','Новость удалена');
+}
+
+// ===== CONTACTS =====
+function getContacts(){
+  try{return JSON.parse(localStorage.getItem(STORAGE.contacts)||'null')||defaultContacts()}catch(e){return defaultContacts()}
+}
+function defaultContacts(){return {
+  hoursLabel:'Бронирование · будни 07:30–16:30',
+  phones:[
+    {number:'+7 707 33 55 717',name:'Менеджер Наталья'},
+    {number:'+7 701 76 52 842',name:'Администратор Рахилям'},
+    {number:'+7 747 88 12 973',name:'Администратор Зульфиям'},
+  ],
+  extra:{number:'+7 (72778) 33 713',label:'ресепшн'},
+  email:'info@karadala.kz',
+  whatsapp:'77073355717',
+}}
+function renderContacts(){
+  const c=getContacts();
+  document.getElementById('hoursLabel').value=c.hoursLabel||'';
+  document.getElementById('emailField').value=c.email||'';
+  document.getElementById('whatsappField').value=c.whatsapp||'';
+  document.getElementById('extraNumber').value=c.extra?.number||'';
+  document.getElementById('extraLabel').value=c.extra?.label||'';
+  const box=document.getElementById('phonesEditor');
+  box.innerHTML=(c.phones||[]).map((p,i)=>phoneRow(p,i)).join('');
+}
+function phoneRow(p,i){
+  return `<div class="phone-row">
+    <input type="text" class="field-input" placeholder="+7 XXX XX XX XXX" value="${escapeAttr(p.number||'')}" data-phone="number" data-i="${i}">
+    <input type="text" class="field-input" placeholder="Имя / должность" value="${escapeAttr(p.name||'')}" data-phone="name" data-i="${i}">
+    <button class="btn btn-danger btn-sm" onclick="removePhone(${i})">✕</button>
+  </div>`;
+}
+function addPhone(){
+  const c=getContacts(); c.phones=c.phones||[]; c.phones.push({number:'',name:''});
+  localStorage.setItem(STORAGE.contacts,JSON.stringify(c)); renderContacts();
+}
+function removePhone(i){
+  const c=getContacts(); c.phones.splice(i,1);
+  localStorage.setItem(STORAGE.contacts,JSON.stringify(c)); renderContacts();
+}
+function saveContacts(){
+  const c=getContacts();
+  c.hoursLabel=document.getElementById('hoursLabel').value.trim();
+  c.email=document.getElementById('emailField').value.trim();
+  c.whatsapp=document.getElementById('whatsappField').value.trim();
+  c.extra={number:document.getElementById('extraNumber').value.trim(),label:document.getElementById('extraLabel').value.trim()};
+  const phones=[];
+  document.querySelectorAll('#phonesEditor .phone-row').forEach(row=>{
+    const num=row.querySelector('[data-phone="number"]').value.trim();
+    const nm=row.querySelector('[data-phone="name"]').value.trim();
+    if(num||nm)phones.push({number:num,name:nm});
+  });
+  c.phones=phones;
+  localStorage.setItem(STORAGE.contacts,JSON.stringify(c));
+  flash('contactsSuccess','Контакты сохранены');
+}
+function resetContacts(){
+  if(!confirm('Сбросить контакты к умолчанию?'))return;
+  localStorage.removeItem(STORAGE.contacts); renderContacts();
+  flash('contactsSuccess','Сброшено');
+}
+
+// ===== INFO =====
+function getInfo(){try{return JSON.parse(localStorage.getItem(STORAGE.info)||'null')||defaultInfo()}catch(e){return defaultInfo()}}
+function defaultInfo(){return {checkIn:'15:00',checkOut:'12:00',sanitaryDays:'Среда и четверг',poolsAvail:'три из семи',wifiText:'на всей территории'}}
+function renderInfo(){
+  const i=getInfo();
+  document.getElementById('checkIn').value=i.checkIn||'';
+  document.getElementById('checkOut').value=i.checkOut||'';
+  document.getElementById('sanitaryDays').value=i.sanitaryDays||'';
+  document.getElementById('poolsAvail').value=i.poolsAvail||'';
+  document.getElementById('wifiText').value=i.wifiText||'';
+}
+function saveInfo(){
+  const i={
+    checkIn:document.getElementById('checkIn').value.trim(),
+    checkOut:document.getElementById('checkOut').value.trim(),
+    sanitaryDays:document.getElementById('sanitaryDays').value.trim(),
+    poolsAvail:document.getElementById('poolsAvail').value.trim(),
+    wifiText:document.getElementById('wifiText').value.trim(),
+  };
+  localStorage.setItem(STORAGE.info,JSON.stringify(i));
+  flash('infoSuccess','Сохранено');
+}
+
+// ===== EXPORT / IMPORT =====
+function exportData(){
+  const data={
+    news:JSON.parse(localStorage.getItem(STORAGE.news)||'null'),
+    contacts:JSON.parse(localStorage.getItem(STORAGE.contacts)||'null'),
+    info:JSON.parse(localStorage.getItem(STORAGE.info)||'null'),
+    exportedAt:new Date().toISOString(),
+  };
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download='karadala-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click(); URL.revokeObjectURL(url);
+}
+function importData(){
+  const f=document.getElementById('importFile').files[0];
+  if(!f){alert('Выберите файл');return}
+  const r=new FileReader();
+  r.onload=e=>{
+    try{
+      const d=JSON.parse(e.target.result);
+      if(d.news)localStorage.setItem(STORAGE.news,JSON.stringify(d.news));
+      if(d.contacts)localStorage.setItem(STORAGE.contacts,JSON.stringify(d.contacts));
+      if(d.info)localStorage.setItem(STORAGE.info,JSON.stringify(d.info));
+      alert('Импорт выполнен. Данные обновлены.');
+      loadAll();
+    }catch(err){alert('Ошибка импорта: '+err.message)}
+  };
+  r.readAsText(f);
+}
+function resetAll(){
+  if(!confirm('Удалить все данные: новости, контакты, информацию?'))return;
+  localStorage.removeItem(STORAGE.news);
+  localStorage.removeItem(STORAGE.contacts);
+  localStorage.removeItem(STORAGE.info);
+  loadAll();
+  alert('Все данные сброшены.');
+}
+
+// ===== UTIL =====
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
+function escapeAttr(s){return escapeHtml(s)}
+function flash(id,text){
+  const el=document.getElementById(id); if(!el)return;
+  el.textContent=text; el.classList.add('show');
+  setTimeout(()=>el.classList.remove('show'),2500);
+}
+function loadAll(){renderNewsList(); renderContacts(); renderInfo()}
+</script>
+</body>
+</html>
